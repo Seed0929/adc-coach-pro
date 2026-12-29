@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "run_id": "01a2c2c4-a316-7581-8990-f798fda126a2",
+  "refreshed_at": "2026-12-29T17:08:51.726742622Z",
+  "nudged_at": "2026-12-29T16:42:22.483Z",
+  "title": "Next steps to help League players fix recurring mistakes",
+  "period": "December 22 to December 29, 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 12
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "keep-coaching-targets-between-visits",
+      "lane": "required",
+      "title": "Keep each player's coaching targets so they can be reached",
+      "status": "open",
+      "problem": "No player can ever reach a coaching target yet",
+      "cause": "Each time the coaching plan opens it starts every target fresh, so games played since a target was set never count and none is ever marked achieved.",
+      "kind": "change",
+      "source": "code",
+      "target": {
+        "metric": "Coaching targets achieved each month",
+        "baseline": 0,
+        "window_days": 30
+      },
+      "cta": "Keep coaching targets",
+      "change": "Save each player's targets and start dates, so new games count and reached ones show as achieved.",
+      "message": "Save each player's coaching targets between visits so games played after a target is set count toward it and reached targets are marked achieved and shown to the player. Today every visit rebuilds the plan from scratch, so no target can ever be achieved. Step keep-coaching-targets-between-visits in .lovable/north-star/next-steps.json.",
+      "context": "Found by walking the code: src/lib/player-memory.ts calls buildCoachingIntelligence(toProfileMatches(inputs, analyses)) with no previous snapshot, so reconcileTargets starts from emptySnapshot(now) on every load. A target is achieved only from games played since its creation (src/lib/coaching/performance-intelligence-v1/targets.ts), so with a new creation time each load no target can reach status achieved, and the plan's achievedAt history (plan.ts) stays empty. index.ts notes the CoachingIntelligenceSnapshot is plain JSON meant to be stored later. Saved achieved targets also make the north star metric countable. Keep within the project's rules: no UI redesign, coaching on evidence only; run the coaching validation suites listed in the project memory after the change. Visits: 12 in the last 7 days, too few to show where people stop."
+    },
+    {
+      "id": "riot-production-key",
+      "lane": "required",
+      "title": "Apply for a Riot production API key in the Riot Developer Portal",
+      "status": "open",
+      "problem": "New players may not be able to link their Riot ID reliably",
+      "cause": "The likely cause is that the app still runs on a Riot development key, which expires daily and is not meant for a public app, so match imports can stop.",
+      "kind": "change",
+      "source": "code",
+      "cta": "Apply for a Riot key",
+      "change": "Register BotDiff in the Riot Developer Portal for a production key, so games keep importing.",
+      "message": "Help me apply for a Riot production API key for BotDiff in the Riot Developer Portal and then swap it into the app's Riot key secret. The project notes say the app still uses a development key. Ask me what I already have registered. Step riot-production-key in .lovable/north-star/next-steps.json.",
+      "context": "The app is published publicly and its sign-up asks players to link a Riot ID; every coaching target rests on imported matches. The key is read from the RIOT_API_KEY secret in src/lib/riot.server.ts. The application happens outside the project; the agent can help draft the product description and then update the secret once the user has the key."
+    },
+    {
+      "id": "invite-players-from-league-community",
+      "lane": "reach",
+      "title": "Invite players from a League improvement community on Reddit",
+      "status": "open",
+      "why": "12 visits came in the last 7 days, all of them direct, with none from any other site.",
+      "problem": "Few League players find BotDiff yet",
+      "cause": "Every visit last week came straight to the site, so players who want to improve have no way of hearing about it.",
+      "kind": "change",
+      "source": "growth",
+      "target": {
+        "metric": "Visits",
+        "baseline": 12,
+        "window_days": 14
+      },
+      "cta": "Plan a community post",
+      "change": "Write a post for one League improvement community offering beta spots and showing what BotDiff does.",
+      "message": "Help me invite League players to BotDiff's private beta with a post in one League improvement community on Reddit. All 12 visits last week were direct. Pick the best community for players who want to fix recurring mistakes and draft the post with me. Step invite-players-from-league-community in .lovable/north-star/next-steps.json.",
+      "context": "Visits 2026-12-22 to 2026-12-29: 12, all direct; 6 the week before. Only one visit went past sign-in to the dashboard, likely the builder. No marketing documents exist yet. Use the marketing skill to choose the community and draft the post; the home page calls the app a private beta, so offer beta spots. Best done after the two required steps, so players who arrive can reach a target."
+    },
+    {
+      "id": "run-deep-security-scan",
+      "lane": "launch",
+      "title": "Run a deep security scan",
+      "status": "open",
+      "problem": "Players' accounts and game history haven't been checked for safety",
+      "cause": "BotDiff signs players in and keeps their linked accounts and coaching history, and no deep security scan has run on it yet.",
+      "kind": "change",
+      "source": "security-scan",
+      "cta": "Run a security scan",
+      "change": "Run a deep security scan of the app, so players can trust their account and history stay private.",
+      "message": "Run a deep security scan of BotDiff to check that players can't see or change each other's accounts or coaching data. No deep scan has run yet. Step run-deep-security-scan in .lovable/north-star/next-steps.json.",
+      "context": "Project facts: last deep security scan never. The app signs people in, has optional authenticator protection and keeps linked Riot accounts, profiles and billing records per player."
+    },
+    {
+      "id": "check-app-for-bugs",
+      "lane": "launch",
+      "title": "Check the app for bugs",
+      "status": "open",
+      "problem": "The app hasn't had a bug check yet",
+      "cause": "No bug check has run yet. A check looks through the app and lists what is broken, so you can pick what to fix.",
+      "kind": "change",
+      "source": "qa-review",
+      "cta": "Check for bugs",
+      "change": "Run a bug check across the app, so you can choose which problems to fix first.",
+      "message": "Check BotDiff for bugs and list what you find so I can pick what to fix. Step check-app-for-bugs in .lovable/north-star/next-steps.json.",
+      "context": "QA review status: never ran, due; 525 files in the project. The app signs people in and keeps data in its backend. Project monitoring has no pending findings. Use the check-for-bugs skill."
+    }
+  ]
+}
